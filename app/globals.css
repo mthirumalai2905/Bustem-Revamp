@@ -1,0 +1,138 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --paper: #f5f5f7;
+  --cream: #ffffff;
+  --ink: #1d1d1f;
+  --mute: #6e6e73;
+  --line: #d2d2d7;
+  --copper: #0071e3;
+  --stage: #000000;
+  --on-ink: #ffffff;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #000000;
+  --cream: #1c1c1e;
+  --ink: #f5f5f7;
+  --mute: #a1a1a6;
+  --line: #3a3a3c;
+  --copper: #2997ff;
+  --stage: #000000;
+  --on-ink: #000000;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  background: var(--paper);
+  color: var(--ink);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+* {
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: #0071e3;
+  color: #fff;
+}
+
+.mask-fade {
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+.display {
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+
+.kicker {
+  font-size: 12px;
+  letter-spacing: 0.01em;
+  color: var(--mute);
+}
+
+.gradient-text {
+  background: linear-gradient(90deg, #0071e3 0%, #2997ff 50%, #5856d6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+[data-theme="dark"] .gradient-text {
+  background: linear-gradient(90deg, #2997ff 0%, #64d2ff 55%, #bf5af2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.bustem-mark-wrap {
+  overflow: hidden;
+  height: 0.42em;
+  font-size: clamp(4.5rem, 20vw, 16rem);
+}
+
+.bustem-mark {
+  font-weight: 600;
+  font-size: 1em;
+  line-height: 0.82;
+  letter-spacing: -0.055em;
+  color: var(--ink);
+  opacity: 0.1;
+  user-select: none;
+  pointer-events: none;
+}
+
+[data-theme="dark"] .t-section {
+  background: #000;
+}
+[data-theme="dark"] .t-section .t-title {
+  color: #f5f5f7;
+}
+[data-theme="dark"] .t-section .t-sub {
+  color: #a1a1a6;
+}
+[data-theme="dark"] .t-card {
+  background: #1c1c1e;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 14px 32px rgba(0, 0, 0, 0.4);
+}
+[data-theme="dark"] .t-card:hover {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1), 0 22px 44px rgba(0, 0, 0, 0.5);
+}
+[data-theme="dark"] .t-name {
+  color: #fafafa;
+}
+[data-theme="dark"] .t-fade-top {
+  background-image: linear-gradient(to bottom, #000, transparent);
+}
+[data-theme="dark"] .t-fade-bot {
+  background-image: linear-gradient(to top, #000, transparent);
+}
+[data-theme="dark"] .dark-quote {
+  color: #d4d4d8;
+}
+
+[data-theme="dark"] .logo-mark {
+  filter: invert(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,9 @@
+node_modules
+.next
+_frames
+_site.html
+_extract_assets.py
+_download_assets.py
+.env
+.env.*
+*.tsbuildinfo
